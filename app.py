@@ -23,7 +23,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Professional CSS Styling
+# Professional CSS Styling - FIXED
 st.markdown("""
 <style>
     /* Main header styling */
@@ -70,24 +70,65 @@ st.markdown("""
         background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
     }
     
-    /* Professional form styling */
+    /* Professional form styling - FIXED */
+    /* Selectbox styling */
     .stSelectbox > div > div {
-        background-color: #f8fafc;
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
         border-radius: 10px;
+        border: 1px solid #404040 !important;
     }
     
+    .stSelectbox > div > div > div {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+    
+    /* Selectbox dropdown arrow and text */
+    .stSelectbox > div > div > div > div {
+        color: #ffffff !important;
+    }
+    
+    /* Selectbox dropdown menu */
+    .stSelectbox > div > div > div[data-baseweb="select"] > div {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+    
+    /* Number input styling */
     .stNumberInput > div > div > input {
-        background-color: #f8fafc;
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
         border-radius: 10px;
+        border: 1px solid #404040 !important;
+    }
+    
+    /* Form labels */
+    .stForm label {
+        color: #ffffff !important;
+    }
+    
+    /* Main content area dark theme */
+    .main .block-container {
+        background-color: #0e1117;
+        color: #ffffff;
+    }
+    
+    /* Sidebar selectbox styling */
+    .css-1d391kg .stSelectbox > div > div {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+        border: 1px solid #404040 !important;
     }
     
     /* Executive summary box */
     .executive-summary {
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
         padding: 2rem;
         border-radius: 15px;
         border-left: 5px solid #3b82f6;
         margin: 1.5rem 0;
+        color: #ffffff;
     }
     
     .risk-indicator {
@@ -104,6 +145,63 @@ st.markdown("""
         border-radius: 20px;
         text-align: center;
         margin-top: 3rem;
+    }
+    
+    /* Additional dark theme fixes */
+    .stForm > div {
+        background-color: #0e1117;
+    }
+    
+    /* Fix for dropdown options visibility */
+    div[data-baseweb="select"] ul {
+        background-color: #1a1a1a !important;
+    }
+    
+    div[data-baseweb="select"] ul li {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+    
+    div[data-baseweb="select"] ul li:hover {
+        background-color: #404040 !important;
+        color: #ffffff !important;
+    }
+    
+    /* Text input fields */
+    .stTextInput > div > div > input {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+        border: 1px solid #404040 !important;
+        border-radius: 10px;
+    }
+    
+    /* Additional selectbox dropdown fixes */
+    [data-baseweb="select"] {
+        background-color: #1a1a1a !important;
+    }
+    
+    [data-baseweb="select"] > div {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+        border: 1px solid #404040 !important;
+    }
+    
+    /* Dropdown menu container */
+    [data-baseweb="menu"] {
+        background-color: #1a1a1a !important;
+    }
+    
+    [data-baseweb="menu"] ul {
+        background-color: #1a1a1a !important;
+    }
+    
+    [data-baseweb="menu"] li {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+    
+    [data-baseweb="menu"] li:hover {
+        background-color: #404040 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -503,8 +601,8 @@ if submitted:
     # Executive Summary Box
     st.markdown(f"""
     <div class="executive-summary">
-        <h3 style="color: #1e293b; margin-top: 0;">📋 Executive Summary</h3>
-        <p style="font-size: 1.1rem; color: #374151; margin: 1rem 0;">
+        <h3 style="color: #ffffff; margin-top: 0;">📋 Executive Summary</h3>
+        <p style="font-size: 1.1rem; color: #e2e8f0; margin: 1rem 0;">
             <strong>{risk_action}</strong> - The AI ensemble has classified this customer as <strong>{risk_level}</strong> 
             with a {ensemble_proba:.1%} probability of churning. Model confidence is {confidence:.1%}, 
             indicating {"high reliability" if confidence > 0.8 else "moderate reliability"} in this assessment.
