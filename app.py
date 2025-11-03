@@ -315,7 +315,7 @@ with st.spinner('🚀 Loading AI Ensemble System...'):
     models = load_ensemble_models()
 
 # Header
-st.markdown('<h1 class="main-header">🏦 Bank Customer Churn Prediction</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">🏦 Intelligent Bank Customer Churn Prediction</h1>', unsafe_allow_html=True)
 st.markdown('<p class="sub-header">Enterprise AI Ensemble System | Neural Networks + TabPFN Foundation Model</p>', unsafe_allow_html=True)
 st.markdown('<div class="status-badge">✅ AI Ensemble System Operational | Neural Network + TabPFN Foundation Model</div>', unsafe_allow_html=True)
 
@@ -687,7 +687,8 @@ if submitted:
             'Feature':['CreditScore','Geography','Gender','Age','Tenure','Balance','NumOfProducts','HasCrCard','IsActiveMember','EstimatedSalary'],
             'Value':[credit_score, geography, gender, age, tenure, f"${balance:,.2f}", num_of_products, 'Yes' if has_cr_card else 'No', 'Yes' if is_active_member else 'No', f"${estimated_salary:,.2f}"]
         })
-        st.dataframe(feature_vector, use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(feature_vector).astype(str), use_container_width=True, hide_index=True)
+
 
 # Footer rendered as a single safe HTML block (prevents raw HTML showing)
 st.markdown("""
